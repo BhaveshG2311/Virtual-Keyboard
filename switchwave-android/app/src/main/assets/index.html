@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWITCHWAVE // Interactive Mechanical Keyboard Simulator & Customizer</title>
+  <meta name="description"
+    content="A premium virtual mechanical keyboard simulator. Swap layouts, customize keycaps, select mechanical switch sounds, adjust RGB backlighting, and test your typing speed in real-time.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap"
+    rel="family">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-cyberpunk">
+  <div class="app-container">
+
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i class="fa-solid fa-keyboard logo-icon"></i>
+        <h1>SWITCHWAVE <span class="accent-text">// KB-800</span></h1>
+      </div>
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-text">SYSTEMS ONLINE</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+
+      <!-- Side Configuration Control Board -->
+      <aside class="control-board">
+        <div class="board-section">
+          <h2><i class="fa-solid fa-sliders"></i> Configuration</h2>
+
+          <!-- Layout Selection -->
+          <div class="control-group">
+            <label for="layout-select"><i class="fa-solid fa-globe"></i> Keyboard Layout</label>
+            <div class="select-wrapper">
+              <select id="layout-select">
+                <option value="qwerty">QWERTY (US-ANSI)</option>
+                <option value="azerty">AZERTY (French)</option>
+                <option value="qwertz">QWERTZ (German)</option>
+                <option value="colemak">Colemak (Ergonomic)</option>
+                <option value="dvorak">Dvorak (Ergonomic)</option>
+                <option value="programmer">Programmer (Web Dev)</option>
+                <option value="numpad">Numpad (Numeric)</option>
+                <option value="emoji">Emoji Pad</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Switch Sounds -->
+          <div class="control-group">
+            <label for="switch-select"><i class="fa-solid fa-volume-high"></i> Mechanical Switch</label>
+            <div class="select-wrapper">
+              <select id="switch-select">
+                <option value="blue">Cherry MX Blue (Clicky)</option>
+                <option value="brown">Cherry MX Brown (Tactile)</option>
+                <option value="red">Cherry MX Red (Linear)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Color Themes -->
+          <div class="control-group">
+            <label for="theme-select"><i class="fa-solid fa-palette"></i> Style Theme</label>
+            <div class="select-wrapper">
+              <select id="theme-select">
+                <option value="cyberpunk">Cyberpunk Neon</option>
+                <option value="retro">Retro Beige (IBM Model M)</option>
+                <option value="sakura">Sakura Blossom</option>
+                <option value="matrix">Matrix Terminal</option>
+                <option value="rgb-wave">Chroma RGB Wave</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Keycap styles -->
+          <div class="control-group">
+            <label for="keycap-select"><i class="fa-solid fa-cubes"></i> Keycap Profile</label>
+            <div class="select-wrapper">
+              <select id="keycap-select">
+                <option value="profile-rounded">Modern Rounded</option>
+                <option value="profile-spherical">Retro Spherical</option>
+                <option value="profile-flat">Cyberpunk Flat</option>
+                <option value="profile-glass">Glassmorphism</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-section">
+          <h2><i class="fa-solid fa-sliders"></i> Adjustments</h2>
+
+          <!-- Volume Range -->
+          <div class="control-group">
+            <div class="slider-header">
+              <span><i class="fa-solid fa-volume-low"></i> Sound Volume</span>
+              <span id="volume-val">50%</span>
+            </div>
+            <input type="range" id="volume-slider" min="0" max="100" value="50">
+          </div>
+
+          <!-- RGB Glow Range -->
+          <div class="control-group">
+            <div class="slider-header">
+              <span><i class="fa-solid fa-lightbulb"></i> Backlight Brightness</span>
+              <span id="rgb-val">80%</span>
+            </div>
+            <input type="range" id="rgb-slider" min="0" max="100" value="80">
+          </div>
+
+          <!-- Backlight Animations -->
+          <div class="control-group">
+            <label for="lighting-mode"><i class="fa-solid fa-wand-magic-sparkles"></i> Backlight Mode</label>
+            <div class="select-wrapper">
+              <select id="lighting-mode">
+                <option value="reactive">Reactive (Press Wave)</option>
+                <option value="steady">Steady Glow</option>
+                <option value="pulse">Breathing Pulse</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle Help / Physical Lock Hint -->
+        <div class="lock-info-box">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>Press keys on your <strong>physical keyboard</strong> to hear the switches and see them animate on-screen!
+          </p>
+        </div>
+      </aside>
+
+      <!-- Typing Arena & Virtual Deck -->
+      <section class="typing-and-deck">
+
+        <!-- Performance Telemetry Dashboard -->
+        <div class="stats-dashboard">
+          <div class="stat-card" id="stat-wpm">
+            <span class="stat-num">00</span>
+            <span class="stat-label">WPM</span>
+          </div>
+          <div class="stat-card" id="stat-cpm">
+            <span class="stat-num">000</span>
+            <span class="stat-label">CPM</span>
+          </div>
+          <div class="stat-card" id="stat-accuracy">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">ACCURACY</span>
+          </div>
+          <div class="stat-card" id="stat-keypresses">
+            <span class="stat-num">0</span>
+            <span class="stat-label">KEYSTROKES</span>
+          </div>
+          <div class="stat-card" id="stat-time">
+            <span class="stat-num">30s</span>
+            <span class="stat-label">TIME</span>
+          </div>
+        </div>
+
+        <!-- Typing Playground Header / Mode Selection -->
+        <div class="typing-playground-controls">
+          <div class="prompt-selector-group">
+            <label for="prompt-select"><i class="fa-solid fa-file-code"></i> Typing Practice Mode:</label>
+            <div class="select-wrapper">
+              <select id="prompt-select">
+                <option value="custom">Free Play (Standard Playground)</option>
+                <option value="alphabet">Alphabet Drill (A-Z Speedrun)</option>
+                <option value="javascript">JavaScript Syntax Practice</option>
+                <option value="html-css">HTML/CSS Layout Syntax</option>
+                <option value="quotes">Famous Developer Sayings</option>
+              </select>
+            </div>
+          </div>
+          <button id="reset-stats-btn" title="Reset typing stats"><i class="fa-solid fa-rotate-right"></i>
+            Reset</button>
+        </div>
+
+        <!-- Interactive Typing Playground -->
+        <div class="typing-playground">
+          <!-- Text prompt container for practice mode -->
+          <div class="practice-text-container" id="practice-container" style="display: none;">
+            <div id="target-prompt" class="target-prompt">Choose a practice mode to begin...</div>
+          </div>
+
+          <!-- Active input area -->
+          <div class="textarea-wrapper">
+            <textarea id="playground-input"
+              placeholder="Type here using your virtual or physical keyboard to test the sound and speed..."
+              autocomplete="off" spellcheck="false"></textarea>
+            <button id="clear-text-btn" class="clear-btn" title="Clear text"><i
+                class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+
+        <!-- The Virtual Mechanical Keyboard Chassis -->
+        <div class="keyboard-chassis-wrapper">
+          <div class="keyboard-chassis" id="keyboard-deck">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Legend & Instructions -->
+        <div class="keyboard-legend">
+          <span class="legend-item"><span class="legend-color legend-accent"></span> Active Key</span>
+          <span class="legend-item"><span class="legend-color legend-shift"></span> Lock State (Caps/Shift)</span>
+          <span class="legend-item"><span class="legend-color legend-rgb"></span> Custom Backlight</span>
+        </div>
+
+      </section>
+
+  </div>
+  </div>
+
+  <!-- Script Declarations -->
+  <script src="keyboards.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

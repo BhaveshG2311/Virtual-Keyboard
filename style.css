@@ -1,0 +1,946 @@
+/* ==========================================================================
+   SWITCHWAVE - GLOBAL RESET & FONTS
+   ========================================================================== */
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --transition-fast: 0.08s ease;
+  --transition-normal: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-slow: 0.5s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* ==========================================================================
+   THEME STYLING & PALETTES
+   ========================================================================== */
+
+/* Cyberpunk Theme (Default) */
+.theme-cyberpunk {
+  --bg-color: #0c0813;
+  --bg-gradient: radial-gradient(circle at top, #1a102f 0%, #0c0813 100%);
+  --card-bg: rgba(22, 14, 38, 0.7);
+  --card-border: 1px solid rgba(254, 44, 85, 0.2);
+  --text-color: #e2e0e7;
+  --text-muted: #8c889f;
+  
+  /* Keyboard Specifics */
+  --chassis-bg: #140d21;
+  --chassis-border: #fe2c55;
+  --chassis-glow: 0 0 20px rgba(254, 44, 85, 0.35);
+  
+  --key-bg: #211735;
+  --key-border: rgba(254, 44, 85, 0.15);
+  --key-text: #00f0ff;
+  --key-shadow: #0f0a1b;
+  --key-travel: 4px;
+  
+  --key-action-bg: #191028;
+  --key-action-text: #fe2c55;
+  
+  --key-space-bg: #2b1d46;
+  
+  --accent-color: #fe2c55;
+  --accent-secondary: #00f0ff;
+  --accent-glow: 0 0 15px rgba(254, 44, 85, 0.6);
+  --accent-secondary-glow: 0 0 15px rgba(0, 240, 255, 0.6);
+  
+  --key-backlight: rgba(0, 240, 255, 0.85);
+  --backlight-ambient: rgba(254, 44, 85, 0.1);
+}
+
+/* Retro Beige (IBM Model M / Classic) */
+.theme-retro {
+  --bg-color: #e4e2dd;
+  --bg-gradient: linear-gradient(135deg, #d8d6d0 0%, #eceae4 100%);
+  --card-bg: #f3f1eb;
+  --card-border: 1px solid #c8c6c0;
+  --text-color: #333330;
+  --text-muted: #737370;
+  
+  /* Keyboard Specifics */
+  --chassis-bg: #cfccc4;
+  --chassis-border: #b8b5ad;
+  --chassis-glow: 0 10px 20px rgba(0,0,0,0.15);
+  
+  --key-bg: #e5e2db;
+  --key-border: #eceae3;
+  --key-text: #2f2f2e;
+  --key-shadow: #a3a098;
+  --key-travel: 5px;
+  
+  --key-action-bg: #cdcac1;
+  --key-action-text: #4a4a47;
+  
+  --key-space-bg: #e1ddd5;
+  
+  --accent-color: #bf3b30; /* Classic Red ESC key style */
+  --accent-secondary: #2c598c; /* Blue enter accent */
+  --accent-glow: 0 4px 10px rgba(191, 59, 48, 0.2);
+  --accent-secondary-glow: 0 4px 10px rgba(44, 89, 140, 0.2);
+  
+  --key-backlight: rgba(255, 255, 255, 0.8);
+  --backlight-ambient: rgba(0, 0, 0, 0.03);
+}
+
+/* Sakura Blossom (Soft Pastel) */
+.theme-sakura {
+  --bg-color: #fff0f3;
+  --bg-gradient: radial-gradient(circle at center, #ffe5ec 0%, #fff0f3 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: 1px solid rgba(255, 143, 163, 0.3);
+  --text-color: #594a4e;
+  --text-muted: #a68c93;
+  
+  /* Keyboard Specifics */
+  --chassis-bg: #ffe5ec;
+  --chassis-border: #ffb3c1;
+  --chassis-glow: 0 10px 25px rgba(255, 75, 110, 0.15);
+  
+  --key-bg: #ffffff;
+  --key-border: #fff0f3;
+  --key-text: #ff758f;
+  --key-shadow: #ffc2d1;
+  --key-travel: 4px;
+  
+  --key-action-bg: #ffccd5;
+  --key-action-text: #ff4d6d;
+  
+  --key-space-bg: #fff0f3;
+  
+  --accent-color: #ff4d6d;
+  --accent-secondary: #ff758f;
+  --accent-glow: 0 0 15px rgba(255, 77, 109, 0.4);
+  --accent-secondary-glow: 0 0 15px rgba(255, 117, 143, 0.4);
+  
+  --key-backlight: rgba(255, 179, 193, 0.9);
+  --backlight-ambient: rgba(255, 77, 109, 0.05);
+}
+
+/* Matrix Terminal */
+.theme-matrix {
+  --bg-color: #030704;
+  --bg-gradient: linear-gradient(180deg, #020503 0%, #050b06 100%);
+  --card-bg: rgba(6, 15, 8, 0.85);
+  --card-border: 1px solid rgba(0, 255, 65, 0.2);
+  --text-color: #a8ffa8;
+  --text-muted: #4e804e;
+  
+  /* Keyboard Specifics */
+  --chassis-bg: #071209;
+  --chassis-border: #00ff41;
+  --chassis-glow: 0 0 25px rgba(0, 255, 65, 0.25);
+  
+  --key-bg: #0d2211;
+  --key-border: rgba(0, 255, 65, 0.15);
+  --key-text: #00ff41;
+  --key-shadow: #030804;
+  --key-travel: 4px;
+  
+  --key-action-bg: #07150a;
+  --key-action-text: #00cc33;
+  
+  --key-space-bg: #112a16;
+  
+  --accent-color: #00ff41;
+  --accent-secondary: #39ff14;
+  --accent-glow: 0 0 15px rgba(0, 255, 65, 0.8);
+  --accent-secondary-glow: 0 0 15px rgba(57, 255, 20, 0.8);
+  
+  --key-backlight: rgba(0, 255, 65, 0.95);
+  --backlight-ambient: rgba(0, 255, 65, 0.08);
+}
+
+/* Chroma RGB Wave (Active Color Sweep) */
+.theme-rgb-wave {
+  --bg-color: #0b0c10;
+  --bg-gradient: radial-gradient(circle at center, #1f2833 0%, #0b0c10 100%);
+  --card-bg: rgba(21, 22, 28, 0.85);
+  --card-border: 1px solid rgba(255, 255, 255, 0.08);
+  --text-color: #f5f5f7;
+  --text-muted: #8f9299;
+  
+  /* Keyboard Specifics */
+  --chassis-bg: #15161c;
+  --chassis-border: #2f303a;
+  --chassis-glow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  
+  --key-bg: #22232a;
+  --key-border: rgba(255, 255, 255, 0.05);
+  --key-text: #ffffff;
+  --key-shadow: #121318;
+  --key-travel: 4px;
+  
+  --key-action-bg: #1a1b21;
+  --key-action-text: #c0c0c0;
+  
+  --key-space-bg: #292a32;
+  
+  --accent-color: #e50914; /* Will animate */
+  --accent-secondary: #00ffff;
+  --accent-glow: 0 0 15px rgba(255, 255, 255, 0.15);
+  --accent-secondary-glow: 0 0 15px rgba(0, 255, 255, 0.15);
+  
+  --key-backlight: rgba(255, 255, 255, 0.85);
+  --backlight-ambient: rgba(255, 255, 255, 0.02);
+}
+
+/* ==========================================================================
+   APP SHELL LAYOUT
+   ========================================================================== */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px 24px;
+  background-color: var(--card-bg);
+  border: var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: var(--accent-color);
+  text-shadow: var(--accent-glow);
+}
+
+.logo-area h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.accent-text {
+  color: var(--accent-secondary);
+  text-shadow: var(--accent-secondary-glow);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.2);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+  box-shadow: var(--accent-secondary-glow);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Main Section Layout */
+.app-main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+  flex: 1;
+}
+
+/* ==========================================================================
+   SIDEBAR - CONTROL BOARD
+   ========================================================================== */
+.control-board {
+  background-color: var(--card-bg);
+  border: var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.board-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.board-section h2 {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-color);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Stylized Dropdowns */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper select {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-family: var(--font-display);
+  font-size: 13px;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.select-wrapper select:focus {
+  outline: none;
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.15);
+}
+
+.select-wrapper::after {
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Stylized Sliders */
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.slider-header span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
+  outline: none;
+  margin: 10px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: var(--accent-glow);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Info Box */
+.lock-info-box {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px dashed rgba(0, 240, 255, 0.2);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.lock-info-box i {
+  color: var(--accent-secondary);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.lock-info-box strong {
+  color: var(--text-color);
+}
+
+/* ==========================================================================
+   MAIN WORKSPACE - TYPING SECTION & KEYBOARD DECK
+   ========================================================================== */
+.typing-and-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Telemetry Dashboard */
+.stats-dashboard {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: var(--card-bg);
+  border: var(--card-border);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 85px;
+}
+
+.stat-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  text-shadow: var(--accent-secondary-glow);
+}
+
+.stat-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Mode Selection & Control Header */
+.typing-playground-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.prompt-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.prompt-selector-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prompt-selector-group .select-wrapper {
+  max-width: 280px;
+}
+
+#reset-stats-btn {
+  padding: 10px 18px;
+  background-color: rgba(254, 44, 85, 0.1);
+  border: 1px solid rgba(254, 44, 85, 0.3);
+  color: var(--accent-color);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+#reset-stats-btn:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+  box-shadow: var(--accent-glow);
+}
+
+/* Typing Playground Box */
+.typing-playground {
+  background-color: var(--card-bg);
+  border: var(--card-border);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Speed Test Text Prompt */
+.practice-text-container {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.target-prompt {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  user-select: none;
+  white-space: pre-wrap;
+}
+
+.target-prompt span {
+  position: relative;
+}
+
+.target-prompt span.char-correct {
+  color: var(--accent-secondary);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.target-prompt span.char-incorrect {
+  color: var(--accent-color);
+  background-color: rgba(254, 44, 85, 0.15);
+  text-decoration: underline;
+}
+
+.target-prompt span.char-current {
+  color: var(--text-color);
+  border-left: 2px solid var(--accent-secondary);
+  background-color: rgba(255, 255, 255, 0.05);
+  animation: cursor-blink 1s infinite;
+}
+
+@keyframes cursor-blink {
+  50% { border-left-color: transparent; }
+}
+
+/* Input Textarea Wrapper */
+.textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+#playground-input {
+  width: 100%;
+  height: 90px;
+  background-color: rgba(0,0,0,0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 14px 50px 14px 14px;
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#playground-input:focus {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.clear-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.clear-btn:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================================================
+   VIRTUAL KEYBOARD DECK
+   ========================================================================== */
+.keyboard-chassis-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  box-shadow: var(--chassis-glow), 0 20px 50px rgba(0,0,0,0.5);
+  background-color: var(--chassis-bg);
+  border: 2px solid var(--chassis-border);
+  padding: 6px;
+}
+
+.keyboard-chassis {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  min-width: 900px; /* Force minimum resolution scaling for proper layout spacing */
+  position: relative;
+  background-color: var(--chassis-bg);
+}
+
+/* Ambient backlight glow underneath the board keys */
+.keyboard-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  background: var(--backlight-ambient);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 0;
+  transition: background var(--transition-slow);
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Mechanical Keycap Styling */
+.keycap {
+  position: relative;
+  height: 48px;
+  flex: var(--key-width, 1) 0 0;
+  background-color: var(--key-bg);
+  border: 1px solid var(--key-border);
+  color: var(--key-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  
+  /* 3D height / key-travel shadow */
+  box-shadow: 0 var(--key-travel) 0 var(--key-shadow), 0 4px 6px rgba(0,0,0,0.25);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-normal);
+}
+
+/* Primary/Special action key cap adjustments */
+.keycap.key-action {
+  background-color: var(--key-action-bg);
+  color: var(--key-action-text);
+  font-size: 11px;
+}
+
+.keycap.key-space {
+  background-color: var(--key-space-bg);
+}
+
+.keycap.key-keyword {
+  background-color: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.25);
+  color: var(--accent-secondary);
+  font-size: 10px;
+}
+
+.keycap.key-symbol {
+  background-color: rgba(254, 44, 85, 0.08);
+  border-color: rgba(254, 44, 85, 0.25);
+  color: var(--accent-color);
+  font-size: 11px;
+}
+
+/* Small Subtitle/Shift-Layer Labels */
+.key-label-sub {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+/* KEYPRESS ANIMATIONS */
+/* Activated state (mouse active OR physical event) */
+.keycap.key-pressed {
+  transform: translateY(var(--key-travel));
+  box-shadow: 0 0px 0 var(--key-shadow), 0 2px 4px rgba(0,0,0,0.15), 0 0 12px var(--key-backlight);
+  background-color: var(--key-backlight-active, var(--key-backlight));
+  color: var(--bg-color) !important;
+  font-weight: 800;
+  z-index: 2;
+}
+
+/* Lock state (active Caps Lock / Shift locking) */
+.keycap.key-locked {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 var(--key-travel) 0 var(--key-shadow), 0 4px 6px rgba(0,0,0,0.25), 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.keycap.key-locked::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+  box-shadow: var(--accent-secondary-glow);
+}
+
+/* ==========================================================================
+   KEYCAP PROFILE PRESETS
+   ========================================================================== */
+
+/* 1. Modern Rounded profile */
+.profile-rounded .keycap {
+  border-radius: 8px;
+}
+
+/* 2. Retro Spherical profile (IBM dish style) */
+.profile-spherical .keycap {
+  border-radius: 4px;
+  border: 1px solid var(--key-shadow);
+  /* Top highlighting and deep inner gradient simulating spherical indentation */
+  background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.1) 85%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.15), inset 0 -2px 3px rgba(0,0,0,0.3), 0 var(--key-travel) 0 var(--key-shadow), 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.profile-spherical .keycap.key-pressed {
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.3), 0 0px 0 var(--key-shadow), 0 2px 4px rgba(0,0,0,0.2), 0 0 12px var(--key-backlight);
+}
+
+/* 3. Cyberpunk Flat profile */
+.profile-flat .keycap {
+  border-radius: 0;
+  border: 1px solid var(--accent-color);
+  text-shadow: 0 0 4px rgba(254, 44, 85, 0.5);
+}
+
+/* 4. Glassmorphism profile */
+.profile-glass .keycap {
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 var(--key-travel) 0 rgba(255, 255, 255, 0.05), 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.profile-glass .keycap.key-pressed {
+  background-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0px 0 rgba(255,255,255,0), 0 2px 4px rgba(0,0,0,0.1), 0 0 15px var(--key-backlight);
+}
+
+/* ==========================================================================
+   BACKLIGHT LIGHTING MODES (Steady, Pulse, Reactive, Off)
+   ========================================================================== */
+
+/* Breathing Pulse Mode */
+.light-mode-pulse .keyboard-chassis::before {
+  animation: pulse-backlight 4s infinite ease-in-out;
+}
+
+@keyframes pulse-backlight {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.95; filter: drop-shadow(0 0 15px var(--key-backlight)); }
+  100% { opacity: 0.2; }
+}
+
+/* Steady Glow Mode */
+.light-mode-steady .keyboard-chassis::before {
+  background: var(--key-backlight);
+  opacity: 0.18;
+  filter: blur(8px);
+}
+
+/* Off Mode */
+.light-mode-off .keyboard-chassis::before {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.light-mode-off .keycap.key-pressed {
+  box-shadow: 0 0px 0 var(--key-shadow), 0 2px 4px rgba(0,0,0,0.15) !important;
+}
+
+/* Chroma RGB Theme Backlight Wave */
+.theme-rgb-wave .keyboard-chassis::before {
+  background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000);
+  background-size: 800% 100%;
+  opacity: 0.15;
+  filter: blur(6px);
+  animation: rgb-slide 10s linear infinite;
+}
+
+@keyframes rgb-slide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 800% 50%; }
+}
+
+/* Chroma keycap color shift */
+.theme-rgb-wave .keycap {
+  border-color: rgba(255,255,255,0.06);
+}
+
+.theme-rgb-wave .keycap.key-pressed {
+  background-image: linear-gradient(135deg, #00f0ff, #fe2c55);
+  background-color: transparent;
+  color: #000000 !important;
+}
+
+/* ==========================================================================
+   LEGEND & FOOTER INFO
+   ========================================================================== */
+.keyboard-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.legend-accent { background-color: var(--accent-color); }
+.legend-shift { background-color: var(--accent-secondary); }
+.legend-rgb {
+  background: linear-gradient(45deg, #00f0ff, #fe2c55);
+}
+
+/* ==========================================================================
+   RESPONSIVENESS AND SMALL SCREEN HANDLING
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+  
+  .control-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .control-board {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-dashboard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .stat-card:nth-child(4), .stat-card:nth-child(5) {
+    grid-column: span 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stat-card:nth-child(5) {
+    grid-column: span 2;
+  }
+}
